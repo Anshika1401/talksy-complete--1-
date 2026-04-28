@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="/css/home.css">
+</head>
+<body>
+
+<!-- 🌌 BACKGROUND -->
+<div class="bg">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+</div>
+
+<!-- 🔝 NAVBAR -->
+<nav class="navbar">
+  <h2>Talksy</h2>
+
+  <div class="nav-links">
+    <a href="#">Home</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <div class="nav-actions">
+    <button onclick="scrollToSection()">Get Started</button>
+    <button class="logout-btn" onclick="logout()">Logout</button>
+  </div>
+</nav>
+
+<!-- 🚀 HERO -->
+<section class="hero">
+  <h1>Private Chat Rooms</h1>
+  <p>Create rooms. Share code. Chat instantly.</p>
+
+  <div class="hero-actions">
+    <button onclick="createRoom()">Create Room</button>
+
+    <div class="join">
+      <input id="roomCode" placeholder="Enter room code">
+      <button onclick="joinRoom()">Join</button>
+    </div>
+  </div>
+</section>
+
+<!-- ✨ FEATURES -->
+<section class="features" id="features">
+  <div class="feature">
+    <h3>⚡ Real-Time</h3>
+    <p>Instant messaging with zero delay</p>
+  </div>
+
+  <div class="feature">
+    <h3>🔒 Private Rooms</h3>
+    <p>Secure room code access</p>
+  </div>
+
+  <div class="feature">
+    <h3>🎨 Modern UI</h3>
+    <p>Smooth and premium experience</p>
+  </div>
+</section>
+
+<!-- 📘 DETAILS -->
+<section class="details">
+  <h2>Why Talksy?</h2>
+  <p>
+    Talksy lets you create private chat rooms instantly.
+    Share your room code and start chatting.
+  </p>
+</section>
+
+<!-- ❓ FAQ -->
+<!-- ❓ FAQ -->
+<section class="faq" id="faq">
+
+  <div class="faq-item" onclick="toggleFAQ(this)">
+    <h4>How do I create a room?</h4>
+    <p>Click "Create Room" and share the generated code with others.</p>
+  </div>
+
+  <div class="faq-item" onclick="toggleFAQ(this)">
+    <h4>Is it secure?</h4>
+    <p>Yes, only users with the room code can join. Rooms are private.</p>
+  </div>
+
+  <div class="faq-item" onclick="toggleFAQ(this)">
+    <h4>Do I need to sign up?</h4>
+    <p>Yes, you need an account to create or join chat rooms.</p>
+  </div>
+
+  <div class="faq-item" onclick="toggleFAQ(this)">
+    <h4>Can I join multiple rooms?</h4>
+    <p>Yes, you can join multiple rooms using different codes.</p>
+  </div>
+
+  <div class="faq-item" onclick="toggleFAQ(this)">
+    <h4>Can I share files or media?</h4>
+    <p>Currently, Talksy supports text messaging. File sharing features can be added in future updates.</p>
+  </div>
+
+  <div class="faq-item" onclick="toggleFAQ(this)">
+    <h4>What happens if I lose my room code?</h4>
+    <p>If you lose the code, you won't be able to rejoin unless someone shares it again.</p>
+  </div>
+
+
+  <div class="faq-item" onclick="toggleFAQ(this)">
+    <h4>Is there a limit on users in a room?</h4>
+    <p>Rooms support multiple users, but performance may vary depending on server capacity.</p>
+  </div>
+
+
+  <div class="faq-item" onclick="toggleFAQ(this)">
+    <h4>How can I report misuse or bugs?</h4>
+    <p>You can use the Report Issue form below to notify us instantly.</p>
+  </div>
+
+</section>
+
+<!-- 💬 FEEDBACK + REPORT SECTION -->
+<section class="contact" id="contact">
+
+  <div class="contact-box">
+    <h2>Send Feedback</h2>
+
+    <form action="/feedback" method="POST">
+      <input type="text" name="name" placeholder="Your Name" required>
+      <textarea name="message" placeholder="Your Feedback" required></textarea>
+      <button type="submit">Submit Feedback</button>
+    </form>
+  </div>
+
+  <div class="contact-box">
+    <h2>Report Issue</h2>
+
+    <form action="/report" method="POST">
+      <input type="text" name="room" placeholder="Room Code" required>
+      <textarea name="message" placeholder="Describe issue" required></textarea>
+      <button type="submit">Report</button>
+    </form>
+  </div>
+
+</section>
+
+<footer>
+  <p>© 2026 Talksy</p>
+</footer>
+
+<script>
+function createRoom() {
+  fetch("/create-room", { method: "POST" })
+    .then(res => res.json())
+    .then(data => window.location.href = "/room/" + data.code);
+}
+
+function logout() {
+  fetch("/logout", { method: "POST" })
+    .then(() => window.location.href = "/");
+}
+
+function joinRoom() {
+  const code = document.getElementById("roomCode").value.trim();
+  if (!code) return;
+  window.location.href = "/room/" + code;
+}
+
+function scrollToSection() {
+  window.scrollTo({ top: window.innerHeight, behavior: "smooth" });
+}
+
+function toggleFAQ(el) {
+  el.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
